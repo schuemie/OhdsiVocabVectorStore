@@ -11,14 +11,13 @@ class Settings:
     embedding_batch_size: int
 
     domain_ids: List[str]
+    vocabulary_ids: List[str]
     include_classification_concepts: bool
-    classification_vocabularies: List[str]
     include_synonyms: bool
     include_mapped_terms: bool
     max_text_characters: int
     restrict_to_used_concepts: bool
 
-    record_count_table: str
     store_type: str
 
     PGVECTOR = "pgvector"

@@ -4,20 +4,58 @@ system:
   download_batch_size: 1000
   embeddings_folder: e:/temp/VocabVectorStore/Embeddings
   embedding_batch_size: 100
+  store_type: vector_halfvec
 terms:
-  domain_ids:
-    - Condition
-    - Observation
-    - Measurement
-    - Procedure
-  include_classification_concepts: false
-  classification_vocabularies:
+  domain_ids: []
+  vocabulary_ids:
+    - APC
     - ATC
+    - CDISC
+    - CGI
+    - CIEL
+    - CIM10
+    - CO-CONNECT
+    - CO-CONNECT TWINS
+    - CPT4
+    - CVX
+    - Cancer Modifier
+    - DRG
+    - EDI
+    - HCPCS
+    - HemOnc
+    - ICD10
+    - ICD10CM
+    - ICD10CN
+    - ICD10GM
+    - ICD10PCS
+    - ICD9CM
+    - ICD9Proc
+    - ICD9ProcCN
+    - ICDO3
+    - JAX
+    - KCD7
+    - LOINC
+    - MDC
+    - MeSH
     - MedDRA
+    - NAACCR
+    - Nebraska Lexicon
+    - OMOP Extension
+    - OMOP Genomic
+    - OPCS4
+    - OPS
+    - OXMIS
+    - OncoTree
+    - PCORNet
+    - PPI
+    - Read
+    - SNOMED
+    - SNOMED Veterinary
+    - SUS
+    - UB04 Pri Typ of Adm
+    - UK Biobank
+  include_classification_concepts: true
   include_synonyms: true
   include_mapped_terms: true
   max_text_characters: 10000
   restrict_to_used_concepts: false
-database_details:
-  record_count_table: concept_record_count
-  store_type: vector_halfvec

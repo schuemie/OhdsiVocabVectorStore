@@ -36,20 +36,14 @@ The scripts all use the same YAML configuration file: `Settings.yaml`.
 Please modify as required.
 
 All scripts use the same connection string to connect to the database server.
-This should be specified using the `vocab_connection_string` environment variable, using `SqlAlchemy` connection string format.
-For example, it should look like this:
+Copy [`.env.example`](.env.example) to `.env` and set the environment variables there. The `VOCAB_CONNECTION_STRING` value should use `SqlAlchemy` connection string format.
+From the repository root, run:
 
-```bash
-export vocab_connection_string="postgresql+psycopg://username:password@hostname:port/database?options=-csearch_path%3Dvocab_schema"
+```console
+cp .env.example .env
 ```
 
-To create the embeddings you need to set the following environment variables: `genai_embed_key` and `genai_embed_endpoint`.
-These should be the key and endpoint for your Azure OpenAI resource, and may look like this:
-
-```bash
-export genai_embed_key="abcdefghijklmnopqrs"
-export genai_embed_endpoint="https://genaiapimna.some.com/openai-embeddings/openai/deployments/text-embedding-3-large/embeddings?api-version=2022-12-01"
-```
+Set the connection string, embedding API key, and endpoint in `.env`. See [`.env.example`](.env.example) for the available settings.
 
 # Create the concept record count table
 
@@ -67,7 +61,7 @@ python CreateConceptRecordCountTable.py Settings.yaml
 
 We must download the names of the concepts in the vocabulary to a local SQLite database. 
 This is done using the `DownloadTerms.py` script.
-Note that you can specify the domains to download, and whether to include classification concepts in the `Settings.yaml` file.
+Note that you can specify the domains and, optionally, the vocabularies to download using `domain_ids` and `vocabulary_ids` in `Settings.yaml`. An empty `vocabulary_ids` list does not restrict the vocabularies. Use `include_classification_concepts` to include classification concepts.
 If you've created the concept record count table, you can also restrict to standard concepts that are actually used in practice (and source concepts that map to them), by setting the `restrict_to_used_concepts` flag to `True`.
 
 You can run the download script:
@@ -91,7 +85,7 @@ python CreateEmbeddings.py Settings.yaml
 # Upload the embedding vectors to a vector store
 
 The `UploadEmbeddingVectors.py` script uploads the embedding vectors to a table in the database server.
-The table is created in the same schema as the concept record count table, and the name of the table is specified in the `Settings.yaml` file.
+The table is created in the same schema as the concept record count table, and the table names are specified in `.env`.
 The table will be created if it does not exist.
 
 Run the upload script:
@@ -122,5 +116,3 @@ Finally, we also create indices on the concept id column, to speed up queries.
 ```sql
 CREATE INDEX ON vocab_vectors_schema.concept_vector(concept_id);
 ```
-
-

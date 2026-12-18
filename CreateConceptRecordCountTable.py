@@ -45,7 +45,7 @@ def main(args: List[str]):
     GROUP BY ancestor_concept_id;
     """).format(
         schema=sql.Identifier(os.getenv("VOCAB_SCHEMA")),
-        table=sql.Identifier(settings.record_count_table)
+        table=sql.Identifier(os.getenv("VOCAB_RECORD_COUNT_TABLE"))
     )
     cursor.execute(statement)
     cursor.execute("COMMIT;")
@@ -53,7 +53,7 @@ def main(args: List[str]):
     logging.info("Creating index")
     statement = sql.SQL("CREATE INDEX IF NOT EXISTS idx_concept_count_concept_id ON {schema}.{table} (concept_id);").format(
         schema=sql.Identifier(os.getenv("VOCAB_SCHEMA")),
-        table=sql.Identifier(settings.record_count_table)
+        table=sql.Identifier(os.getenv("VOCAB_RECORD_COUNT_TABLE"))
     )
     cursor.execute(statement)
     cursor.execute("COMMIT;")

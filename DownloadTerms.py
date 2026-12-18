@@ -5,7 +5,7 @@ from typing import List
 
 import yaml
 from dotenv import load_dotenv
-from sqlalchemy import create_engine, select, cast, String, union_all, MetaData, Table, Column, Integer, or_, func
+from sqlalchemy import create_engine, select, cast, String, union_all, MetaData, Table, Column, Integer, func
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import aliased
 
@@ -46,9 +46,8 @@ def create_query(engine: Engine,
     )
     if settings.domain_ids:
         query1 = query1.where(concept.c.domain_id.in_(settings.domain_ids))
-    if settings.classification_vocabularies:
-        query1 = query1.where(or_(concept.c.standard_concept == 'S',
-                                  concept.c.vocabulary_id.in_(settings.classification_vocabularies)))
+    if settings.vocabulary_ids:
+        query1 = query1.where(concept.c.vocabulary_id.in_(settings.vocabulary_ids))
     if settings.restrict_to_used_concepts:
         concept_record_count = Table('concept_record_count',
                                      metadata,
